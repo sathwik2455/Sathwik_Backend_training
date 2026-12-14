@@ -1,2 +1,1 @@
-# Sathwik_Backend_training
-java developer
+Sathwik Backend Training - Daily learning, notes and practical exercises.
