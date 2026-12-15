@@ -1,0 +1,463 @@
+# **Java OOPs – Quick Revision Notes**
+
+Short notes with definitions, syntax and small examples. Useful for daily Java revision and interviews.
+
+# **1. Types of Variables in Java**
+
+Java has three main types of variables.
+
+## **A. Local Variable**
+
+- Declared inside a method, constructor or block.
+- Must be initialized before use.
+- No default value.
+
+```
+class Demo {
+    void display() {
+        int age = 22; // Local variable
+        System.out.println(age);
+    }
+}
+```
+
+## **B. Instance Variable**
+
+- Declared inside a class but outside methods and constructors.
+- Each object gets its own copy.
+- Gets default values.
+
+```
+class Student {
+    int age = 22; // Instance variable
+    String name = "Ram";
+}
+```
+
+## **C. Static Variable**
+
+- Declared using the `static` keyword.
+- Belongs to the class, not individual objects.
+- Only one shared copy exists.
+
+```
+class Student {
+    static String college = "KMEC";
+}
+```
+
+**Example:**
+
+```
+Student s1 = new Student();
+Student s2 = new Student();
+
+System.out.println(Student.college);
+```
+
+## **Difference between variables**
+
+| Feature        | Local               | Instance     | Static                   |
+| -------------- | ------------------- | ------------ | ------------------------ |
+| Declaration    | Inside method/block | Inside class | Inside class with static |
+| Belongs to     | Method/block        | Object       | Class                    |
+| Default value  | No                  | Yes          | Yes                      |
+| Memory concept | Method execution    | Object       | Class-level              |
+
+# **2. Static Keyword**
+
+`static` means a member belongs to the class rather than an individual object.
+
+It can be used with:
+
+1. Variables
+2. Methods
+3. Static blocks
+4. Nested classes
+
+### **Static variable**
+
+```
+class Employee {
+    static String company = "Google";
+}
+```
+
+### **Static method**
+
+```
+class Demo {
+    static void display() {
+        System.out.println("Hello");
+    }
+}
+
+// Calling
+Demo.display();
+```
+
+### **Static block**
+
+Executes once when the class is initialized.
+
+```
+class Demo {
+    static {
+        System.out.println("Static block");
+    }
+}
+```
+
+**Important static rules:**
+
+- Static methods can directly access static members.
+- Static methods cannot directly access instance variables or instance methods.
+- `this` cannot be used inside a static method.
+- Static members can be accessed using the class name.
+
+# **3. Final Keyword**
+
+`final` means something cannot be changed in the specified way.
+
+It can be used with variables, methods and classes.
+
+### **A. Final variable**
+
+Value cannot be reassigned.
+
+```
+final int age = 22;
+
+// age = 25; // Error
+```
+
+### **B. Final method**
+
+Cannot be overridden by a subclass.
+
+```
+class Parent {
+    final void display() {
+        System.out.println("Hello");
+    }
+}
+```
+
+### **C. Final class**
+
+Cannot be inherited.
+
+```
+final class A {
+}
+
+// class B extends A {} // Error
+```
+
+**Remember:**
+
+| Keyword        | Meaning              |
+| -------------- | -------------------- |
+| final variable | Cannot be reassigned |
+| final method   | Cannot be overridden |
+| final class    | Cannot be extended   |
+
+# **4. Encapsulation**
+
+**Definition:** Encapsulation is wrapping data and methods into a single unit (class) and controlling access to the data.
+
+Achieved using:
+
+- Private variables.
+- Public getters.
+- Public setters.
+- Validation methods.
+
+### **Example: Bank account**
+
+```
+class Bank {
+    private double balance = 50000;
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+        }
+    }
+}
+```
+
+Usage:
+
+```
+Bank b = new Bank();
+
+b.deposit(5000);
+
+System.out.println(b.getBalance());
+```
+
+Output:
+
+```
+55000.0
+```
+
+### **Important concepts**
+
+| Concept     | Meaning                           |
+| ----------- | --------------------------------- |
+| Data hiding | Restricting direct access to data |
+| Getter      | Reads private variable            |
+| Setter      | Modifies private variable         |
+| Validation  | Checks whether data is valid      |
+| Constructor | Initializes object data           |
+
+**Data hiding vs Encapsulation**
+
+- Data hiding = Restricting direct access.
+- Encapsulation = Combining data and methods with controlled access.
+
+# **5. Constructor in Java**
+
+**Definition:** A constructor is a special member used to initialize an object.
+
+Rules:
+
+1. Constructor name must be the same as the class name.
+2. It has no return type, not even `void`.
+3. Called automatically when an object is created.
+4. Can be overloaded.
+
+### **A. Default constructor**
+
+If you don't write any constructor, Java provides a default constructor.
+
+```
+class Student {
+    int age;
+}
+```
+
+### **B. No-argument constructor**
+
+A constructor explicitly written without parameters.
+
+```
+class Student {
+    Student() {
+        System.out.println("Constructor called");
+    }
+}
+```
+
+### **C. Parameterized constructor**
+
+Accepts parameters.
+
+```
+class Student {
+    int age;
+
+    Student(int a) {
+        age = a;
+    }
+}
+```
+
+Usage:
+
+```
+Student s = new Student(22);
+```
+
+### **D. Constructor Overloading**
+
+Multiple constructors with different parameter lists.
+
+```
+class Student {
+
+    Student() {
+        System.out.println("Default");
+    }
+
+    Student(int age) {
+        System.out.println(age);
+    }
+
+    Student(String name) {
+        System.out.println(name);
+    }
+}
+```
+
+### **E. Copy constructor**
+
+Java does not provide a built-in copy constructor, but we can create one.
+
+```
+class Student {
+    int age;
+
+    Student(int a) {
+        age = a;
+    }
+
+    Student(Student s) {
+        age = s.age;
+    }
+}
+```
+
+Usage:
+
+```
+Student s1 = new Student(22);
+Student s2 = new Student(s1);
+```
+
+# **6. Important Constructor Concepts**
+
+### `this`**&#x20;keyword**
+
+Refers to the current object.
+
+```
+class Student {
+    int age;
+
+    Student(int age) {
+        this.age = age;
+    }
+}
+```
+
+Here:
+
+- `this.age` = instance variable.
+- `age` = constructor parameter.
+
+### `this()`**&#x20;keyword**
+
+Calls another constructor in the same class.
+
+```
+class Student {
+
+    Student() {
+        this(22);
+    }
+
+    Student(int age) {
+        System.out.println(age);
+    }
+}
+```
+
+**Remember:** `this()` must be the first statement in a constructor.
+
+### `super()`**&#x20;keyword**
+
+Calls the parent class constructor.
+
+```
+class Parent {
+    Parent() {
+        System.out.println("Parent");
+    }
+}
+
+class Child extends Parent {
+    Child() {
+        super();
+        System.out.println("Child");
+    }
+}
+```
+
+Output:
+
+```
+Parent
+Child
+```
+
+If you don't explicitly write `super()`, Java inserts an appropriate no-argument parent constructor call when possible.
+
+# **7. Quick Comparison**
+
+| Concept     | Purpose                                     |
+| ----------- | ------------------------------------------- |
+| static      | Class-level member                          |
+| final       | Prevent reassignment/overriding/inheritance |
+| private     | Restrict direct access                      |
+| this        | Current object                              |
+| this()      | Current class constructor                   |
+| super       | Parent class                                |
+| super()     | Parent constructor                          |
+| Constructor | Initializes an object                       |
+| Getter      | Reads data                                  |
+| Setter      | Updates data                                |
+
+# **8. Small Practice Questions**
+
+Try these five questions to check your understanding.
+
+**Java quick test**
+
+**1. Which variable is shared among all objects?**
+
+Local
+
+Instance
+
+Static
+
+
+
+**2. Can a final method be overridden?**
+
+Yes
+
+No
+
+
+
+**3. Which keyword refers to the current object?**
+
+super
+
+this
+
+static
+
+
+
+**4. Which constructor is provided automatically if no constructor is declared?**
+
+Copy constructor
+
+Default constructor
+
+Parameterized constructor
+
+
+
+**5. Where is a local variable declared?**
+
+Inside a method or block
+
+Outside the class
+
+Only using static
+
+
+
+Submit
+
+**Revision tip:** First master variables, static, final, encapsulation and constructors. Then move to inheritance, polymorphism and abstraction. These concepts form the foundation of Java OOPs.
